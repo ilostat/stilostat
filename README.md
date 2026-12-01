@@ -1,10 +1,10 @@
-# ILOSTAT for Stata (`ilostat`)
+﻿# ILOSTAT for Stata (`ilostat`)
 
 **Download ILOSTAT labour statistics and metadata directly into Stata.**
 
 `ilostat` is a community-contributed Stata package maintained by David Bescond, International Labour Organization (ILO), Department of Statistics. It retrieves statistics and metadata through the ILOSTAT API, with native Stata `.dta` data transfer by default.
 
-[**Official SSC catalogue entry**](https://ideas.repec.org/c/boc/bocode/s460053.html) · [**GitHub source code**](https://github.com/ilostat/stilostat) · [**Report an issue**](https://github.com/ilostat/stilostat/issues) · [**ILOSTAT**](https://ilostat.ilo.org/)
+[**Official SSC catalogue entry**](https://ideas.repec.org/c/boc/bocode/s460053.html) Â· [**GitHub source code**](https://github.com/ilostat/stilostat) Â· [**Report an issue**](https://github.com/ilostat/stilostat/issues) Â· [**ILOSTAT**](https://ilostat.ilo.org/)
 
 ## Install
 
@@ -21,10 +21,10 @@ To reinstall from SSC after an update:
 ssc install ilostat, replace
 ```
 
-Alternatively, install the fixed GitHub v1.0.0 release:
+Alternatively, install the fixed GitHub v1.0.1 release:
 
 ```stata
-net install ilostat, from("https://raw.githubusercontent.com/ilostat/stilostat/v1.0.0/") replace
+net install ilostat, from("https://raw.githubusercontent.com/ilostat/stilostat/v1.0.1/") replace
 ```
 
 **Requirements:** Stata 16 or newer and an internet connection. No R, Python, curl or PowerShell installation is needed. The package has been tested with Stata/MP 19; compatibility with earlier supported Stata releases has not been independently verified on every edition.
@@ -133,3 +133,4 @@ Development repository: https://github.com/ilostat/stilostat
 **Verify against the repository `LICENSE` before publishing:** the project has been prepared under the BSD 2-Clause License. The SSC/RePEc catalogue currently displays MIT; this discrepancy should be corrected with the archive maintainer once the definitive repository license has been confirmed.
 
 The software licence is distinct from the licensing conditions that apply to ILOSTAT data and metadata.
+

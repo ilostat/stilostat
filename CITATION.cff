@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+﻿cff-version: 1.2.0
 message: "If you use this software, please cite it using the following metadata."
 type: software
 title: "ilostat: ILOSTAT data and metadata client for Stata"
@@ -8,4 +8,5 @@ authors:
     affiliation: "International Labour Organization, Department of Statistics"
 repository-code: "https://github.com/ilostat/stilostat"
 license: BSD-2-Clause
-version: 1.0.0
+version: 1.0.1
+

@@ -1,4 +1,4 @@
-*! ilostat 1.0.0 19nov2026
+﻿*! ilostat 1.0.1 01dec2026
 program define ilostat
     version 16.0
     gettoken subcmd 0 : 0, parse(" ,")
@@ -115,7 +115,7 @@ program define ilostat_datasetdic
     char _dta[ilostat_id] "`id'"
     char _dta[ilostat_segment] "`route'"
     char _dta[ilostat_lang] "`language'"
-	char _dta[ilostat_version] "1.0.0"
+	char _dta[ilostat_version] "1.0.1"
     char _dta[ilostat_retrieved] "`c(current_date)' `c(current_time)'"
     di as result "ILOSTAT: dataset dictionary `id' / `dimension' contains " %12.0fc _N " codes"
 end
@@ -422,7 +422,7 @@ program define ilostat_get
     char _dta[ilostat_segment] "`route'"
     char _dta[ilostat_lang] "en"
     char _dta[ilostat_retrieved] "`c(current_date)' `c(current_time)'"
-    char _dta[ilostat_version] "0.9.2-rc"
+    char _dta[ilostat_version] "1.0.1"
     * Source update is available separately via ilostat metadata.
     char _dta[ilostat_last_update] ""
     di as result "ILOSTAT: loaded " %12.0fc _N " observations from /data/`route'"
@@ -512,3 +512,4 @@ void _ilostat_split_labels()
     st_local("ilostat_nterms", strofreal(n))
 }
 end
+

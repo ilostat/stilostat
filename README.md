@@ -1,50 +1,135 @@
-# ilostat for Stata — v0.9.0 development release candidate
+# ILOSTAT for Stata (`ilostat`)
 
-Stata client for the ILOSTAT Plumber API, maintained in the [`ilostat/stilostat`](https://github.com/ilostat/stilostat) repository. Main Stata command: `ilostat`.
+**Download ILOSTAT labour statistics and metadata directly into Stata.**
 
-**Status:** Development release candidate. Native Stata runtime and SSC installation checks are required before publication. Dataset-specific dictionary retrieval was recently added and needs complete regression sign-off.
+`ilostat` is a community-contributed Stata package maintained by David Bescond, International Labour Organization (ILO), Department of Statistics. It retrieves statistics and metadata through the ILOSTAT API, with native Stata `.dta` data transfer by default.
 
-## Local development
+[**Official SSC catalogue entry**](https://ideas.repec.org/c/boc/bocode/s460053.html) · [**GitHub source code**](https://github.com/ilostat/stilostat) · [**Report an issue**](https://github.com/ilostat/stilostat/issues) · [**ILOSTAT**](https://ilostat.ilo.org/)
+
+## Install
+
+In Stata 16 or later:
 
 ```stata
-adopath ++ "H:/_Sys/packages/stilostat"
-discard
-which ilostat
+ssc install ilostat
 help ilostat
 ```
 
-## Example usage
+To reinstall from SSC after an update:
 
 ```stata
-ilostat get EMP_TEMP_SEX_AGE_NB_A, ref_area(FRA) timefrom(2020) type(both) clear
-ilostat info
-ilostat get FRA_A, indicator(EMP_TEMP_SEX_AGE_NB) timefrom(2020) clear
-ilostat toc, by(indicator) indicator(EMP_TEMP) freq(Q) clear
-ilostat toc, by(ref_area) lang(fr) clear
-ilostat dic sex, lang(en) clear
-ilostat datasetdic EMP_TEMP_SEX_AGE_NB_A, var(sex) clear
-ilostat metadata FRA_A, lang(fr) clear
+ssc install ilostat, replace
 ```
 
-## Design
+Alternatively, install the fixed GitHub v1.0.0 release:
 
-- Server-side filtered requests to `/data/indicator` and `/data/ref_area`.
-- DTA by default; CSV optional; `type(code|label|both)`.
-- General dictionaries via `/metadata/dic?var=...`.
-- Dataset-specific dictionaries via `/metadata/dataset`.
-- Catalogue summaries via `/metadata/toc/{indicator|ref_area}`.
-- All requests identify the client with `channel=ilostat-stata`.
-- No persistent cache and no mandatory external runtime.
-- `ilostat info` reports saved provenance. Source `last_update` is available from `ilostat metadata`, not automatically attached.
+```stata
+net install ilostat, from("https://raw.githubusercontent.com/ilostat/stilostat/v1.0.0/") replace
+```
 
-## Testing
+**Requirements:** Stata 16 or newer and an internet connection. No R, Python, curl or PowerShell installation is needed. The package has been tested with Stata/MP 19; compatibility with earlier supported Stata releases has not been independently verified on every edition.
 
-Run `do "H:/_Sys/packages/stilostat/tests/release_smoke.do"` from Stata after installing the release candidate. The test stops on failed assertions, records its results in the Stata output and uses a temporary dataset for provenance persistence.
+## Quick start
 
-## Attribution and licensing
+### Download a dataset for France
 
-Author: David Bescond; affiliation: International Labour Organization (ILO), Department of Statistics / ILOSTAT. Software license: **BSD-2-Clause** (see `LICENSE`), following the Rilostat and pyilostat licensing approach. Proposed copyright notice: © 2026 International Labour Organization. Author: David Bescond. Institutional authorization for the copyright and licensing statement must be confirmed before final publication. The software license does not determine the licensing terms of data retrieved from ILOSTAT. See `ATTRIBUTION.md` and `CITATION.cff`.
+```stata
+ilostat get EMP_TEMP_SEX_AGE_NB_A, ref_area(FRA) timefrom(2020) clear
+count
+describe
+```
 
-## SSC publication
+### Filter several countries and two sexes
 
-`ssc install ilostat` will work **only after acceptance by SSC**. See `docs/RELEASE.md` for Git and SSC instructions. GitHub releases and SSC distribution are separate publication steps.
+```stata
+ilostat get EMP_TEMP_SEX_AGE_NB_A, ///
+    ref_area(FRA DEU CHE) ///
+    sex(SEX_M SEX_F) ///
+    timefrom(2020) ///
+    type(both) clear
+
+count
+```
+
+The API accepts space-separated code filters. `type(both)` retrieves codes and labels together. Available dimensions and classification codes depend on the dataset.
+
+### Discover available datasets
+
+```stata
+ilostat toc, by(indicator) lang(en) clear
+```
+
+To inspect reference-area datasets:
+
+```stata
+ilostat toc, by(ref_area) lang(en) clear
+```
+
+### Inspect metadata
+
+```stata
+ilostat metadata EMP_TEMP_SEX_AGE_NB_A
+```
+
+### Inspect a dictionary
+
+```stata
+ilostat dic sex, lang(en)
+```
+
+### Inspect a dataset-specific classification
+
+```stata
+ilostat datasetdic EMP_TEMP_SEX_AGE_NB_A, var(sex) clear
+list code label
+```
+
+### Retrieve a reference-area dataset
+
+```stata
+ilostat get FRA_A, clear
+```
+
+The package automatically routes reference-area/frequency identifiers such as `FRA_A` to the appropriate API segment.
+
+## Main commands
+
+| Command | Purpose |
+| --- | --- |
+| `ilostat get` | Download data, with optional country, sex, classification and time filters. |
+| `ilostat toc` | Browse indicator or reference-area catalogues. |
+| `ilostat metadata` | Show catalogue metadata for a dataset. |
+| `ilostat dic` | Retrieve a classification dictionary. |
+| `ilostat datasetdic` | Retrieve classification values occurring in a dataset. |
+| `ilostat dimensions` | Inspect dimensions in the currently loaded dataset. |
+| `ilostat info` | Inspect provenance of the currently loaded dataset. |
+
+For details and additional options, run `help ilostat` within Stata. Other installed help entries cover metadata, catalogues, dataset dictionaries and provenance.
+
+## How it works
+
+- Communicates with the [ILOSTAT API](https://rplumber.ilo.org/).
+- Downloads native Stata data by default; no persistent local cache is maintained by this client.
+- Supports code and multilingual label workflows.
+- Identifies requests using `channel=ilostat-stata` for API usage monitoring.
+- The API and internet connectivity must be available when downloading data.
+
+## Citation
+
+Bescond, David (2026). **ILOSTAT: Stata module to Access ILOSTAT statistics and metadata.** Statistical Software Components, S460053, Boston College Department of Economics.
+
+RePEc handle: `RePEc:boc:bocode:s460053`.
+
+[Official citation and archive record](https://ideas.repec.org/c/boc/bocode/s460053.html). See `CITATION.cff` for repository citation metadata.
+
+## Support and development
+
+Report bugs, suggest improvements or describe network/proxy problems in [GitHub Issues](https://github.com/ilostat/stilostat/issues). Include the Stata version, the command executed, and the exact Stata error code. Do not post proxy passwords or other credentials.
+
+Development repository: https://github.com/ilostat/stilostat
+
+## License
+
+**Verify against the repository `LICENSE` before publishing:** the project has been prepared under the BSD 2-Clause License. The SSC/RePEc catalogue currently displays MIT; this discrepancy should be corrected with the archive maintainer once the definitive repository license has been confirmed.
+
+The software licence is distinct from the licensing conditions that apply to ILOSTAT data and metadata.

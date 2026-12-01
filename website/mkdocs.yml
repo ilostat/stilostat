@@ -1,0 +1,93 @@
+site_name: ILOSTAT for Stata
+site_description: Download ILOSTAT labour statistics and metadata directly in Stata.
+site_author: David Bescond, International Labour Organization
+site_url: https://ilostat.github.io/stilostat/
+repo_url: https://github.com/ilostat/stilostat
+repo_name: ilostat/stilostat
+edit_uri: edit/main/website/docs/
+docs_dir: docs
+site_dir: site
+use_directory_urls: true
+copyright: '© 2026 International Labour Organization · Stata client by David Bescond'
+
+nav:
+  - Home: index.md
+  - Getting started:
+      - Install: getting-started.md
+      - Quick start: quickstart.md
+  - Work with data:
+      - Retrieve datasets: data-access.md
+      - Filters and labels: filtering.md
+      - Reproducible examples: examples.md
+  - Explore metadata:
+      - Dataset catalogues: catalogues.md
+      - Dataset metadata: metadata.md
+      - Dictionaries: dictionaries.md
+      - Dimensions and provenance: provenance.md
+  - Reference:
+      - Command reference: reference.md
+      - Troubleshooting: troubleshooting.md
+      - Citation and licence: citation.md
+
+theme:
+  name: material
+  language: en
+  font: false
+  icon:
+    logo: material/database
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+plugins:
+  - search:
+      lang: en
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra:
+  version: '1.0.1 source'
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/ilostat/stilostat
+      name: Source code and issue tracker

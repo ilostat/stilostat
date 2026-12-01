@@ -1,0 +1,4 @@
+# Dependencies for building the documentation site only.
+# The Stata ilostat package does not require Python.
+mkdocs==1.6.1
+mkdocs-material==9.8.2
